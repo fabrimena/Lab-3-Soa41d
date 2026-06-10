@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: skills-service
+  labels:
+    app: skills-service
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: skills-service
+
+  template:
+    metadata:
+      labels:
+        app: skills-service
+
+    spec:
+      containers:
+      - name: skills-service
+        image: skills-service:latest
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 3002
